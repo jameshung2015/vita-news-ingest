@@ -1,0 +1,16 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Sensitive OAuth credentials and tokens
+.env
+gmail_token.json
+o365_token.txt
+credentials.json
+
+# Local editor settings
+.vscode/
+.idea/

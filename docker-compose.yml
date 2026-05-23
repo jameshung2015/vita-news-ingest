@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: infoingest_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # map data directory
+      - ./data:/app/data
+      - ./gmail_token.json:/app/gmail_token.json
+      - ./o365_token.txt:/app/o365_token.txt
+      - ./credentials.json:/app/credentials.json
+      - ./ingest:/app/ingest
+    environment:
+      # These should be populated in an .env file
+      - OUTLOOK_CLIENT_ID=${OUTLOOK_CLIENT_ID}
+      - OUTLOOK_TENANT_ID=${OUTLOOK_TENANT_ID}
